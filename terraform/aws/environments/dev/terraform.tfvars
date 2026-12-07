@@ -1,0 +1,17 @@
+project_name                = "shelful"
+environment                 = "dev"
+kubernetes_version          = "1.36"
+instance_types              = ["t3.medium"]
+disk_size                   = 20
+min_size                    = 2
+max_size                    = 2
+desired_size                = 2
+rds_engine_version          = "17.11"
+rds_instance_class          = "db.t4g.micro"
+rds_allocated_storage       = 20
+rds_multi_az                = false
+rds_backup_retention_period = 1
+rds_master_username         = "shelful_admin"
+root_domain                 = "shelful.club"
+enable_dns                  = false
+eks_public_access_cidrs     = ["109.87.80.77/32"]
