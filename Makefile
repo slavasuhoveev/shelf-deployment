@@ -25,7 +25,7 @@ TERRAFORM ?= terraform
 ARGOCD ?= argocd
 
 # Terraform
-TF_DIR ?= ./terraform/environments/dev
+TF_DIR ?= ./terraform/aws/environments/dev
 
 # Argo CD
 ARGO_APP ?= shelf-dev
@@ -67,7 +67,7 @@ minikube-start: ## Start Minikube
 
 .PHONY: minikube-stop
 minikube-stop: ## Stop Minikube
-	@$(MINIKUBE) stop --profile $(MINIKUBE_PROFILE)
+	@$(MINIKUBE) stop --profile "$(MINIKUBE_PROFILE)"
 
 
 .PHONY: minikube-delete
@@ -133,8 +133,10 @@ images-load: ## Load all local Shelful images into Minikube
 
 .PHONY: images-list
 images-list: ## Show Shelful images available inside Minikube
-	@$(MINIKUBE) image ls \
-		--profile $(MINIKUBE_PROFILE) | grep Shelful || true
+	@set -o pipefail; \
+		$(MINIKUBE) image ls --profile "$(MINIKUBE_PROFILE)" --format short | \
+		awk -v auth="$(AUTH_IMAGE)" -v api="$(API_IMAGE)" -v front="$(FRONT_IMAGE)" \
+			'$$0 == auth || $$0 == api || $$0 == front'
 
 
 # =========================================================
@@ -410,8 +412,7 @@ local-update: images-load upgrade restart rollout-status ## Reload images and re
 
 
 .PHONY: local-down
-local-down: ## Stop local Minikube environment
-	@$(KUBECTL) stop --profile $(MINIKUBE_PROFILE)
+local-down: minikube-stop ## Stop local Minikube environment
 
 
 # =========================================================

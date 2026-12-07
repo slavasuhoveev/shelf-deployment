@@ -1,6 +1,4 @@
 terraform {
-  required_version = ">= 1.16.0"
-
   required_providers {
     aws = {
       source  = "hashicorp/aws"
@@ -11,4 +9,12 @@ terraform {
 
 provider "aws" {
   region = "eu-central-1"
+
+  default_tags {
+    tags = {
+      Project   = "shelful"
+      ManagedBy = "Terraform"
+      Purpose   = "TerraformState"
+    }
+  }
 }

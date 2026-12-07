@@ -1,2 +1,17 @@
-.terraform/
-terraform.tfstate*
+# Terraform working directories
+**/.terraform/*
+
+# Terraform state
+*.tfstate
+*.tfstate.*
+
+# Terraform plans
+*.tfplan
+
+# Crash logs
+crash.log
+crash.*.log
+
+# Sensitive variable files
+*.secret.tfvars
+*.secret.tfvars.json
